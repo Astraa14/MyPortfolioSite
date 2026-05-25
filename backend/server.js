@@ -42,11 +42,11 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow if the origin is explicitly allowed
+      // Allow if the origin matches our configuration list
       if (origin && allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      // Dev: allow Postman/curl/local health checks without Origin header
+      // Allow internal cloud pings or tools without an origin header
       if (!origin) {
         return callback(null, true);
       }
@@ -91,20 +91,22 @@ app.use((err, _req, res, _next) => {
 
 // ─── INITIALIZATION START ──────────────────────────────────────────────────
 async function start() {
-  // 1. Initialize the mailer completely first
-  await initMailer();
-
-  // 2. Start listening on the port ONLY AFTER all configuration/routes are ready
+  // 1. Start listening on the port IMMEDIATELY so Render marks the app as live
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ Portfolio API running on port ${PORT}`);
     console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`);
     console.log(`   Allowed origins: ${allowedOrigins.join(', ')}`);
-    if (isProduction) {
-      console.log(`   Trust proxy  : ${app.get('trust proxy')}`);
-    }
   });
+
+  // 2. Initialize and verify mailer in the background without blocking the port listener
+  try {
+    await initMailer();
+    console.log('📬 Mailer initialized successfully');
+  } catch (err) {
+    console.error('❌ Mailer background initialization failed:', err.message);
+  }
 }
 
 start().catch((err) => {
-  console.error('Failed to start server:', err.message);
+  console.error('Fatal initialization error:', err.message);
 });
