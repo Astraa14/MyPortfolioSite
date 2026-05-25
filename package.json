@@ -1,0 +1,26 @@
+{
+  "name": "MyPortfolioSite",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --names \"frontend,backend\" --prefix-colors \"cyan,magenta\" \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "vite",
+    "dev:backend": "node --watch backend/server.js",
+    "build": "vite build",
+    "start:backend": "node backend/server.js"
+  },
+  "dependencies": {
+    "lucide-react": "0.487.0",
+    "motion": "12.23.24",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.12",
+    "@vitejs/plugin-react": "4.7.0",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "4.1.12",
+    "vite": "6.3.5"
+  }
+}

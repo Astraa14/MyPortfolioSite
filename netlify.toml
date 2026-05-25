@@ -1,0 +1,12 @@
+# Netlify — frontend only (React/Vite)
+# Set VITE_API_URL in Netlify → Site configuration → Environment variables
+# Example: https://your-portfolio-api.onrender.com
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
