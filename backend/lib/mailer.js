@@ -17,7 +17,7 @@ export async function initMailer() {
 
     console.warn(
       '⚠️  SMTP_USER not set — using Ethereal test account.\n' +
-        '   Set SMTP_USER and SMTP_PASS in backend/.env to send real emails.'
+      '   Set SMTP_USER and SMTP_PASS in backend/.env to send real emails.'
     );
     const testAccount = await nodemailer.createTestAccount();
     transporter = nodemailer.createTransport({
@@ -29,18 +29,29 @@ export async function initMailer() {
     return transporter;
   }
 
+  // Robust parsing of the port number
+  const port = parseInt(process.env.SMTP_PORT, 10) || 465;
+
+  // Enforce secure: true automatically if using port 465 (Direct TLS/SSL)
+  // Otherwise fall back to checking if SMTP_SECURE was explicitly set to string 'true'
+  const isSecure = port === 465 || process.env.SMTP_SECURE === 'true';
+
   transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: Number(process.env.SMTP_PORT) || 587,
-    secure: process.env.SMTP_SECURE === 'true',
+    port: port,
+    secure: isSecure,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
     },
+    // Production safety net: stop network hanging if the firewall drops the packets
+    connectionTimeout: 10000, // 10 seconds timeout limit
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
   });
 
   await transporter.verify();
-  console.log('📧  SMTP transporter ready');
+  console.log(`📧  SMTP transporter ready (Port: ${port}, Secure: ${isSecure})`);
   return transporter;
 }
 
