@@ -15,6 +15,9 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const isProduction = process.env.NODE_ENV === 'production';
 const app = express();
 const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 // ─── Trust proxy (rate limits use real client IP behind Nginx/Cloudflare) ───
 const trustProxy = process.env.TRUST_PROXY;

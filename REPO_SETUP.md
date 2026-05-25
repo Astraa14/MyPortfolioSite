@@ -214,6 +214,8 @@ Netlify rebuilds automatically. Render rebuilds if `backend/` changed.
 
 | Problem | Fix |
 |---------|-----|
+| **`vite: not found` on Netlify** | `netlify.toml` sets `NPM_CONFIG_PRODUCTION = "false"` so devDependencies install. Push the latest repo and redeploy. Or in Netlify UI: **Environment variables** → `NPM_CONFIG_PRODUCTION` = `false` |
+| **`vite: not found` locally** | Run `npm install` in the project root, then `npm run build` |
 | Contact 404 | Set `VITE_API_URL` on Netlify and redeploy |
 | CORS error | `ALLOWED_ORIGINS` must match Netlify URL exactly |
 | API won’t start on Render | Set `SMTP_USER` and `SMTP_PASS` (required in production) |

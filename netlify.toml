@@ -6,6 +6,12 @@
   command = "npm run build"
   publish = "dist"
 
+# Netlify sets NODE_ENV=production by default, which skips devDependencies.
+# Vite lives in devDependencies — without this, the build fails with "vite not found".
+[build.environment]
+  NPM_CONFIG_PRODUCTION = "false"
+  NODE_VERSION = "20"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
