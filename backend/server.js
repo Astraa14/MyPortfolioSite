@@ -16,10 +16,6 @@ const isProduction = process.env.NODE_ENV === 'production';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
 // ─── Trust proxy (rate limits use real client IP behind Nginx/Cloudflare) ───
 const trustProxy = process.env.TRUST_PROXY;
 if (trustProxy !== undefined) {
@@ -46,11 +42,12 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
 app.use(
   cors({
     origin: (origin, callback) => {
+      // Allow if the origin is explicitly allowed
       if (origin && allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      // Dev: allow Postman/curl without Origin
-      if (!origin && !isProduction) {
+      // Dev: allow Postman/curl/local health checks without Origin header
+      if (!origin) {
         return callback(null, true);
       }
       callback(new Error('CORS policy: origin not allowed'));
@@ -72,6 +69,7 @@ app.use(
   })
 );
 
+// ─── ROUTES ────────────────────────────────────────────────────────────────
 app.use('/api/contact', contactRouter);
 app.use('/api/resume', resumeRouter);
 
@@ -83,6 +81,7 @@ app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
+// ─── GLOBAL ERROR HANDLER ──────────────────────────────────────────────────
 app.use((err, _req, res, _next) => {
   console.error('[Server Error]', err.message);
   const status = err.status || 500;
@@ -90,11 +89,14 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: message });
 });
 
+// ─── INITIALIZATION START ──────────────────────────────────────────────────
 async function start() {
+  // 1. Initialize the mailer completely first
   await initMailer();
 
-  app.listen(PORT, () => {
-    console.log(`✅  Portfolio API running on http://localhost:${PORT}`);
+  // 2. Start listening on the port ONLY AFTER all configuration/routes are ready
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`✅ Portfolio API running on port ${PORT}`);
     console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`);
     console.log(`   Allowed origins: ${allowedOrigins.join(', ')}`);
     if (isProduction) {
@@ -105,5 +107,4 @@ async function start() {
 
 start().catch((err) => {
   console.error('Failed to start server:', err.message);
-  //process.exit(1);
 });
