@@ -23,7 +23,7 @@ export function MobileNav() {
         >
           <div className="w-9 h-9 rounded-full bg-foreground/10 overflow-hidden shrink-0">
             <img
-              src="https://api.dicebear.com/7.x/avataaars/svg?seed=CeeJay"
+              src="/avatar.png"
               alt="Cee Jay Niño"
               className="w-full h-full object-cover"
             />
