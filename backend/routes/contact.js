@@ -59,7 +59,7 @@ contactRouter.post('/', contactLimiter, async (req, res) => {
     const subjectName = sanitizeHeaderValue(name);
 
     try {
-      const transporter = getTransporter();
+      const transporter = await getTransporter();
       const recipient = process.env.CONTACT_RECIPIENT || process.env.SMTP_USER;
       const fromName = sanitizeHeaderValue(
         process.env.SMTP_FROM_NAME || 'Portfolio Contact'

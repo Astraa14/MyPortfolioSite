@@ -55,9 +55,9 @@ export async function initMailer() {
   return transporter;
 }
 
-export function getTransporter() {
+export async function getTransporter() {
   if (!transporter) {
-    throw new Error('Mailer not initialized — call initMailer() at startup');
+    await initMailer();
   }
   return transporter;
 }
