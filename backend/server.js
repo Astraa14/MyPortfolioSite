@@ -107,6 +107,11 @@ async function start() {
   }
 }
 
-start().catch((err) => {
-  console.error('Fatal initialization error:', err.message);
-});
+if (!process.env.VERCEL) {
+  start().catch((err) => {
+    console.error('Fatal initialization error:', err.message);
+  });
+}
+
+// Export the app for Vercel Serverless Functions
+export default app;
