@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Hero } from './components/Hero';
 import { Sidebar } from './components/Sidebar';
 import { MobileNav } from './components/MobileNav';
@@ -32,6 +33,7 @@ export default function App() {
           <Footer />
         </div>
       </main>
+      <SpeedInsights />
     </div>
   );
 }
