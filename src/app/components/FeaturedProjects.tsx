@@ -14,7 +14,7 @@ export function FeaturedProjects() {
       title: 'TerraLink',
       category: 'Builder - Inventor',
       description:
-        'Built a mobile app to wirelessly monitor and control a DIY terrarium via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
+        'Built a mobile app to wirelessly monitor and control a small farm via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
       image: '/terralink.png',
     },
   ];
