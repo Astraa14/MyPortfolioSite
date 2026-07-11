@@ -10,7 +10,7 @@ export const menuItems: NavItem[] = [
   { icon: Home, label: 'Home', id: 'home' },
   { icon: FolderKey, label: 'Projects', id: 'projects' },
   { icon: Briefcase, label: 'Skills', id: 'skills' },
-  { icon: User, label: 'About Me', id: 'about' },
+  { icon: User, label: 'Experience', id: 'experience' },
   { icon: Mail, label: 'Contact', id: 'contact' },
 ];
 

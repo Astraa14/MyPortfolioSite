@@ -2,6 +2,7 @@ import { Hero } from './components/Hero';
 import { Sidebar } from './components/Sidebar';
 import { MobileNav } from './components/MobileNav';
 import { SkillsMatrix } from './components/SkillsMatrix';
+import { Experience } from './components/Experience';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -18,6 +19,9 @@ export default function App() {
           </section>
           <section id="skills">
             <SkillsMatrix />
+          </section>
+          <section id="experience">
+            <Experience />
           </section>
           <section id="projects">
             <FeaturedProjects />

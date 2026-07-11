@@ -40,17 +40,17 @@ export function Hero() {
           </p>
 
           <p className="text-lg text-muted max-w-2xl leading-relaxed">
-          Exploring the future from bare metal to browser. I’m a Computer Engineer with a passion for creating solutions that bridge the gap between embedded systems and modern web experiences.
+            Computer Engineering student & Technical Builder with 3 years of experience providing custom hardware and software solutions. Expert in full-stack development, prototype design of embedded systems, and hardware debugging, with experience of taking complete responsibility for a project from configuring microcontrollers and wireless modules to creating user-friendly interfaces. Expert in building the connection between hardware circuits and software, and optimizing the performance of the whole system.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-4">
           <button
             type="button"
-            onClick={() => scrollToSection('about')}
+            onClick={() => scrollToSection('experience')}
             className="px-8 py-4 bg-foreground text-background rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 flex items-center gap-2 group"
           >
-            About Me
+            Experience
             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </button>
 

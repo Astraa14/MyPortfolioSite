@@ -2,8 +2,8 @@ import { motion } from 'motion/react';
 import { Cpu, Globe } from 'lucide-react';
 
 export function SkillsMatrix() {
-  const hardwareSkills = ['C/C++', 'ESP32', 'STM32', 'FreeRTOS', 'MQTT', 'I2C/SPI', 'PCB Design', 'Firmware'];
-  const webSkills = ['React', 'Next.js', 'Node.js', 'WebSockets', 'Tailwind CSS', 'TypeScript', 'REST APIs', 'MongoDB'];
+  const hardwareSkills = ['C/C++', 'ESP32', 'STM32', 'I2C/SPI', 'PCB Design', 'Firmware', 'KiCad', 'Multisim', 'Velxio'];
+  const webSkills = ['React', 'Next.js', 'Node.js', 'Python', 'JavaScript', 'Tailwind CSS', 'TypeScript', 'MongoDB'];
 
   return (
     <div className="space-y-12">
@@ -15,7 +15,7 @@ export function SkillsMatrix() {
       <div className="grid md:grid-cols-2 gap-8">
         {[
           { title: 'Hardware & Firmware', icon: Cpu, skills: hardwareSkills },
-          { title: 'Web Development', icon: Globe, skills: webSkills }
+          { title: 'Web and Software Development', icon: Globe, skills: webSkills }
         ].map((category, idx) => (
           <motion.div
             key={idx}

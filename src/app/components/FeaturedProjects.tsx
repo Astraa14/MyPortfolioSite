@@ -4,22 +4,16 @@ import { motion } from 'motion/react';
 export function FeaturedProjects() {
   const projects = [
     {
-      title: 'Project Alpha',
-      category: 'In Development',
+      title: 'Autonomous ESP32 Hardware Watchdog: Automated Network Power-Cycling System',
+      category: 'Builder - Inventor',
       description:
-        'An exciting new project currently in the works. Stay tuned for updates as I build something amazing.',
+        'Developed an industrial-grade, automated hardware watchdog system powered by an ESP32 microcontroller designed to eliminate network downtime. The system continuously monitors network connectivity via automated ping requests and executes a smart, hardware-level power cycle (hard reset) on routers or network switches if a connection failure is detected.',
     },
     {
-      title: 'Project Beta',
-      category: 'Ideation Phase',
+      title: 'TerraLink',
+      category: 'Builder - Inventor',
       description:
-        'A new concept being brainstormed and planned. Details will be revealed once development begins.',
-    },
-    {
-      title: 'Project Gamma',
-      category: 'Future Horizon',
-      description:
-        "A placeholder for future endeavors. I'm always looking for the next challenge.",
+        'Built a mobile app to wirelessly monitor and control a DIY terrarium via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
     },
   ];
 
