@@ -15,8 +15,8 @@ export function Sidebar() {
       <div className="flex items-center gap-4 mb-16">
         <div className="w-12 h-12 rounded-full bg-foreground/10 overflow-hidden">
           <img
-            src="https://api.dicebear.com/7.x/avataaars/svg?seed=CeeJay"
-            alt="Cee Jay Niño"
+            src="/avatar.png"
+            alt="Cee Jay"
             className="w-full h-full object-cover"
           />
         </div>

@@ -4,16 +4,18 @@ import { motion } from 'motion/react';
 export function FeaturedProjects() {
   const projects = [
     {
-      title: 'Autonomous ESP32 Hardware Watchdog: Automated Network Power-Cycling System',
-      category: 'Builder - Inventor',
+      title: 'ESP32 Hardware Watchdog',
+      category: 'Simulated Circuit Design',
       description:
-        'Developed an industrial-grade, automated hardware watchdog system powered by an ESP32 microcontroller designed to eliminate network downtime. The system continuously monitors network connectivity via automated ping requests and executes a smart, hardware-level power cycle (hard reset) on routers or network switches if a connection failure is detected.',
+        'A circuitry and firmware design simulated in Multisim and Velxio. Features automated network monitoring and hard reset execution. This showcases the engineering concepts and programming rather than a physical product.',
+      image: '/esp32.png',
     },
     {
       title: 'TerraLink',
       category: 'Builder - Inventor',
       description:
         'Built a mobile app to wirelessly monitor and control a DIY terrarium via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
+      image: '/terralink.png',
     },
   ];
 

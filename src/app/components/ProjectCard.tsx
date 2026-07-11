@@ -6,9 +6,10 @@ interface ProjectCardProps {
   category: string;
   description: string;
   index: number;
+  image?: string;
 }
 
-export function ProjectCard({ title, category, description, index }: ProjectCardProps) {
+export function ProjectCard({ title, category, description, index, image }: ProjectCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -18,11 +19,15 @@ export function ProjectCard({ title, category, description, index }: ProjectCard
       className="group bg-card rounded-[2rem] border border-border overflow-hidden hover:border-foreground transition-all duration-500"
     >
       <div className="aspect-[16/10] bg-foreground/5 overflow-hidden relative">
-        <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-700">
-          <span className="text-foreground font-black text-6xl uppercase tracking-tighter select-none">
-            {title.slice(0, 2)}
-          </span>
-        </div>
+        {image ? (
+          <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-700">
+            <span className="text-foreground font-black text-6xl uppercase tracking-tighter select-none">
+              {title.slice(0, 2)}
+            </span>
+          </div>
+        )}
         <div className="absolute top-6 left-6">
           <span className="px-3 py-1 rounded-full bg-card/80 backdrop-blur-md border border-border text-[10px] font-bold text-foreground uppercase tracking-widest leading-none">
             {category}
