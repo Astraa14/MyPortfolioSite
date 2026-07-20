@@ -48,7 +48,7 @@ export function Hero() {
           <button
             type="button"
             onClick={() => scrollToSection('experience')}
-            className="px-8 py-4 bg-foreground text-background rounded-2xl font-bold transition-all hover:scale-105 active:scale-95 flex items-center gap-2 group"
+            className="px-8 py-4 bg-foreground text-background rounded-none font-bold transition-all hover:scale-105 active:scale-95 flex items-center gap-2 group"
           >
             Experience
             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -57,7 +57,7 @@ export function Hero() {
           <button
             type="button"
             onClick={() => scrollToSection('projects')}
-            className="px-8 py-4 bg-card border-2 border-border text-foreground rounded-2xl font-bold transition-all hover:border-foreground hover:scale-105 active:scale-95 flex items-center gap-2 group"
+            className="px-8 py-4 bg-card border-2 border-border text-foreground rounded-none font-bold transition-all hover:border-foreground hover:scale-105 active:scale-95 flex items-center gap-2 group"
           >
             Explore Works
             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

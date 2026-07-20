@@ -31,10 +31,10 @@ export function SkillsMatrix() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.08 }}
-            className="bg-card p-6 rounded-[2rem] border border-border space-y-6"
+            className="bg-card p-6 rounded-none border border-border space-y-6"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-none bg-foreground/5 flex items-center justify-center">
                 <category.icon className="w-5 h-5 text-foreground" />
               </div>
               <h3 className="text-lg font-bold text-foreground leading-none">{category.title}</h3>
@@ -44,7 +44,7 @@ export function SkillsMatrix() {
               {category.skills.map((skill, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1.5 bg-foreground/5 border border-border rounded-lg text-xs font-medium text-muted hover:text-foreground hover:border-foreground transition-all cursor-default"
+                  className="px-3 py-1.5 bg-foreground/5 border border-border rounded-none text-xs font-medium text-muted hover:text-foreground hover:border-foreground transition-all cursor-default"
                 >
                   {skill}
                 </span>

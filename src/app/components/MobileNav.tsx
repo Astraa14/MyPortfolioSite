@@ -21,13 +21,6 @@ export function MobileNav() {
           onClick={() => navigate('home')}
           className="flex items-center gap-3"
         >
-          <div className="w-9 h-9 rounded-full bg-foreground/10 overflow-hidden shrink-0">
-            <img
-              src="/avatar.png"
-              alt="Cee Jay Niño"
-              className="w-full h-full object-cover"
-            />
-          </div>
           <span className="font-bold text-foreground text-sm">Cee Jay Niño</span>
         </button>
 
@@ -36,7 +29,7 @@ export function MobileNav() {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="w-10 h-10 flex items-center justify-center rounded-xl text-foreground hover:bg-foreground/5 transition-colors"
+          className="w-10 h-10 flex items-center justify-center rounded-none text-foreground hover:bg-foreground/5 transition-colors"
         >
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -67,7 +60,7 @@ export function MobileNav() {
                     key={item.id}
                     type="button"
                     onClick={() => navigate(item.id)}
-                    className="flex items-center gap-4 w-full px-4 py-3 rounded-xl text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
+                    className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
                   >
                     <item.icon className="w-5 h-5" />
                     <span className="font-medium text-sm">{item.label}</span>
@@ -77,7 +70,7 @@ export function MobileNav() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex items-center gap-4 w-full px-4 py-3 rounded-xl text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
+                  className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
                 >
                   {theme === 'light' ? (
                     <Moon className="w-5 h-5" />
@@ -92,7 +85,7 @@ export function MobileNav() {
                 <button
                   type="button"
                   onClick={() => navigate('contact')}
-                  className="w-full mt-2 py-4 bg-foreground text-background rounded-2xl font-bold text-sm"
+                  className="w-full mt-2 py-4 bg-foreground text-background rounded-none font-bold text-sm"
                 >
                   Hire Me
                 </button>

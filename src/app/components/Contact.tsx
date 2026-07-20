@@ -74,7 +74,7 @@ export function Contact() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-card p-8 rounded-[2.5rem] border border-border relative overflow-hidden"
+          className="bg-card p-8 rounded-none border border-border relative overflow-hidden"
         >
           {status === 'success' ? (
             <div className="flex flex-col items-center justify-center py-20 text-center gap-6">
@@ -88,7 +88,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={() => setStatus('idle')}
-                className="px-8 py-3 bg-foreground text-background rounded-2xl font-bold transition-all hover:scale-105"
+                className="px-8 py-3 bg-foreground text-background rounded-none font-bold transition-all hover:scale-105"
               >
                 Send Another
               </button>
@@ -106,7 +106,7 @@ export function Contact() {
                 className="absolute left-[-9999px] w-px h-px opacity-0 pointer-events-none"
               />
               {status === 'error' && !Object.keys(fieldErrors).length && (
-                <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-500 text-sm flex gap-2">
+                  <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-none text-red-500 text-sm flex gap-2">
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   {serverMessage}
                 </div>
@@ -123,9 +123,9 @@ export function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your Name"
-                  className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-[1.5rem] focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50"
-                />
-                {fieldErrors.name && (
+                   className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-none focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50"
+                 />
+                 {fieldErrors.name && (
                   <p className="text-[10px] text-red-500 font-bold ml-4 uppercase">{fieldErrors.name}</p>
                 )}
               </div>
@@ -141,9 +141,9 @@ export function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email Address"
-                  className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-[1.5rem] focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50"
-                />
-                {fieldErrors.email && (
+                   className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-none focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50"
+                 />
+                 {fieldErrors.email && (
                   <p className="text-[10px] text-red-500 font-bold ml-4 uppercase">{fieldErrors.email}</p>
                 )}
               </div>
@@ -159,7 +159,7 @@ export function Contact() {
                   onChange={handleChange}
                   rows={4}
                   placeholder="Tell me about your project..."
-                  className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-[1.5rem] focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50 resize-none"
+                   className="w-full px-6 py-4 bg-foreground/5 border-2 border-transparent rounded-none focus:bg-background focus:border-foreground transition-all outline-none font-bold text-foreground placeholder:text-muted/50 resize-none"
                 />
                 {fieldErrors.message && (
                   <p className="text-[10px] text-red-500 font-bold ml-4 uppercase">{fieldErrors.message}</p>
@@ -169,7 +169,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-5 bg-foreground text-background rounded-[1.5rem] font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+                className="w-full py-5 bg-foreground text-background rounded-none font-bold flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
               >
                 {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                 {isLoading ? 'Sending...' : 'Send a Message'}
@@ -187,7 +187,7 @@ export function Contact() {
             </p>
 
             <a href="mailto:ceejaycatapang14@gmail.com" className="flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-2xl bg-foreground/5 flex items-center justify-center border border-border group-hover:border-foreground transition-all">
+              <div className="w-12 h-12 rounded-none bg-foreground/5 flex items-center justify-center border border-border group-hover:border-foreground transition-all">
                 <Mail className="w-5 h-5 text-foreground" />
               </div>
               <span className="font-bold text-foreground group-hover:underline underline-offset-4 transition-all">
@@ -209,7 +209,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-14 h-14 rounded-2xl bg-card border border-border flex items-center justify-center text-muted hover:text-foreground hover:border-foreground hover:scale-110 transition-all"
+                  className="w-14 h-14 rounded-none bg-card border border-border flex items-center justify-center text-muted hover:text-foreground hover:border-foreground hover:scale-110 transition-all"
                 >
                   <social.icon className="w-6 h-6" />
                 </a>

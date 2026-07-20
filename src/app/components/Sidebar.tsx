@@ -12,27 +12,13 @@ export function Sidebar() {
       animate={{ x: 0, opacity: 1 }}
       className="hidden lg:flex flex-col w-72 h-screen fixed left-0 top-0 border-r border-border bg-card p-8 z-50 overflow-y-auto"
     >
-      <div className="flex items-center gap-4 mb-16">
-        <div className="w-12 h-12 rounded-full bg-foreground/10 overflow-hidden">
-          <img
-            src="/avatar.png"
-            alt="Cee Jay"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div>
-          <h2 className="font-bold text-foreground text-sm leading-none">Cee Jay Niño</h2>
-          <p className="text-muted text-xs mt-1">Computer Engineer</p>
-        </div>
-      </div>
-
-      <nav className="flex-1 space-y-2">
+      <nav className="flex-1 space-y-2 pt-4">
         {menuItems.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => scrollToSection(item.id)}
-            className="flex items-center gap-4 w-full px-4 py-3 rounded-xl text-muted hover:text-foreground hover:bg-foreground/5 mt-1 transition-all group"
+            className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 mt-1 transition-all group"
           >
             <item.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
             <span className="font-medium text-sm">{item.label}</span>
@@ -44,7 +30,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => scrollToSection('contact')}
-          className="w-full py-4 bg-foreground text-background rounded-2xl font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 bg-foreground text-background rounded-none font-bold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
         >
           Hire Me
           <motion.span
@@ -58,7 +44,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={toggleTheme}
-          className="flex items-center gap-4 w-full px-4 py-3 rounded-xl text-muted hover:text-foreground hover:bg-foreground/5 transition-all group"
+          className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 transition-all group"
         >
           {theme === 'light' ? (
             <Moon className="w-5 h-5 group-hover:rotate-12 transition-transform" />
