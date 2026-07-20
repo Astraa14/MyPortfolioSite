@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Cpu, Globe, Terminal, Shield, Brain, Docker } from 'lucide-react';
+import { Cpu, Globe, Terminal, Shield, Brain, Box } from 'lucide-react';
 
 export function SkillsMatrix() {
   const hardwareSkills = ['C/C++', 'ESP32', 'STM32', 'I2C/SPI', 'PCB Design', 'Firmware', 'KiCad', 'Multisim', 'Velxio'];
@@ -23,7 +23,7 @@ export function SkillsMatrix() {
           { title: 'Security & Vuln Testing', icon: Shield, skills: securitySkills },
           { title: 'AI/ML & LLM Integration', icon: Brain, skills: aiMlSkills },
           { title: 'CLI & Terminal Tools', icon: Terminal, skills: cliTools },
-          { title: 'DevOps & Deployment', icon: Docker, skills: devOpsSkills },
+          { title: 'DevOps & Deployment', icon: Box, skills: devOpsSkills },
         ].map((category, idx) => (
           <motion.div
             key={idx}
