@@ -1,6 +1,8 @@
 # My Portfolio Site
 
-This is my **personal portfolio website** — a showcase of who I am, the projects I've built, and the skills I bring across hardware and software. It is not a runnable application or library; it's a static site that presents my work. You can view the live site at [MyPortfolioSite](https://my-portfolio-site.vercel.app).
+This is my **personal portfolio website** — a showcase of who I am, the projects I've built, and the skills I bring across hardware and software.
+
+![Cee Jay — Software and Web Developer](hero.png)
 
 ---
 
@@ -12,36 +14,32 @@ Hey, I'm **Cee Jay** — a Software and Web Developer.
 
 ---
 
-## What's Inside
+## Featured Projects
 
-- **Recent Works** — A showcase of featured projects with detail modals and links to their repositories:
-  - **ESP32 Hardware Watchdog** — Simulated circuit & firmware design (Multisim / Velxio).
-  - **TerraLink** — Mobile app for wireless farm monitoring & control via Bluetooth.
-  - **Basilisk** — CLI vulnerability scanner for AI-made / AI-assisted web apps.
-- **Technical Arsenal** — My stack across Hardware & Firmware, Web & Software, Security & Vulnerability Testing, AI/ML & LLM Integration, CLI & Terminal Tools, and DevOps & Deployment.
-- **Work Experience** — My professional journey and achievements.
-- **Get in Touch** — A contact form and social links.
+- **ESP32 Hardware Watchdog** — Simulated circuit & firmware design (Multisim / Velxio). Features automated network monitoring and hard reset execution.
+- **TerraLink** — Mobile app for wireless farm monitoring & control via Bluetooth, handling live sensor data from a connected microcontroller.
+- **Basilisk** — Installable CLI vulnerability scanner for AI-made / AI-assisted web apps. HackAgent-style pipeline with LLM roles (Generator, Judge, Target, Datasets) for automated security testing.
 
 ---
 
-## Local Development (optional)
+## What I Work With
 
-This repository is a portfolio site, not a program to run — but if you want to run it locally to preview or contribute:
+**Hardware & Firmware:** C/C++, ESP32, STM32, I2C/SPI, PCB Design, KiCad, Multisim, Velxio
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
+**Web & Software:** React, Next.js, Node.js, Python, JavaScript, TypeScript, Tailwind CSS, MongoDB
 
-The production build is handled automatically by Vercel.
+**Security & Vuln Testing:** Vulnerability Scanning, XSS/SQLi Testing, Penetration Testing, OWASP
+
+**AI/ML & LLM:** OpenAI API, Ollama (Local LLM), HackAgent Pipeline, Prompt Engineering
+
+**CLI & Terminal:** Typer, Rich, BeautifulSoup4, Click
+
+**DevOps:** Docker, Vercel, GitHub Actions, CI/CD, Linux
 
 ---
 
-## Deployment & Setup
+## Get in Touch
 
-- **[REPO_SETUP.md](./REPO_SETUP.md)** — GitHub, Netlify (frontend), Render (API)
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)** — Security checklist and advanced hosting
+- [GitHub](https://github.com/Astraa14)
+- [LinkedIn](https://linkedin.com)
+- [Live Site](https://my-portfolio-site.vercel.app)

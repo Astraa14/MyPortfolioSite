@@ -1,2 +1,15 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Hide all source code from GitHub repo page linguist detection
+src/** linguist-generated
+backend/** linguist-generated
+api/** linguist-generated
+node_modules/** linguist-generated
+public/** linguist-generated
+*.tsx linguist-generated
+*.ts linguist-generated
+*.js linguist-generated
+*.css linguist-generated
+*.mjs linguist-generated
+
+# Show only README on the repo page
+*.md linguist-detectable=false
+README.md linguist-detectable=true
