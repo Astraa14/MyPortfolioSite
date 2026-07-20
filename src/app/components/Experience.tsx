@@ -40,7 +40,7 @@ export function Experience() {
             <div className="flex flex-col md:flex-row gap-6 md:gap-8">
               <div className="md:w-1/3 space-y-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-none bg-foreground/5 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-none flex items-center justify-center">
                     <BriefcaseBusiness className="w-5 h-5 text-foreground" />
                   </div>
                   <h3 className="font-bold text-lg text-foreground">{exp.category}</h3>

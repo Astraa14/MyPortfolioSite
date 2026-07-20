@@ -21,6 +21,13 @@ export function MobileNav() {
           onClick={() => navigate('home')}
           className="flex items-center gap-3"
         >
+          <div className="w-9 h-9 rounded-full bg-foreground/10 overflow-hidden shrink-0">
+            <img
+              src="/avatar.png"
+              alt="Cee Jay Niño"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <span className="font-bold text-foreground text-sm">Cee Jay Niño</span>
         </button>
 
@@ -62,7 +69,6 @@ export function MobileNav() {
                     onClick={() => navigate(item.id)}
                     className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
                   >
-                    <item.icon className="w-5 h-5" />
                     <span className="font-medium text-sm">{item.label}</span>
                   </button>
                 ))}
