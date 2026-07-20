@@ -1,9 +1,13 @@
 import { motion } from 'motion/react';
-import { Cpu, Globe } from 'lucide-react';
+import { Cpu, Globe, Terminal, Shield, Brain, Docker } from 'lucide-react';
 
 export function SkillsMatrix() {
   const hardwareSkills = ['C/C++', 'ESP32', 'STM32', 'I2C/SPI', 'PCB Design', 'Firmware', 'KiCad', 'Multisim', 'Velxio'];
   const webSkills = ['React', 'Next.js', 'Node.js', 'Python', 'JavaScript', 'Tailwind CSS', 'TypeScript', 'MongoDB'];
+  const securitySkills = ['Vulnerability Scanning', 'XSS/SQLi Testing', 'Security Auditing', 'Penetration Testing', 'OWASP'];
+  const aiMlSkills = ['OpenAI API', 'Ollama (Local LLM)', 'LLM Integration', 'Prompt Engineering', 'HackAgent Pipeline'];
+  const devOpsSkills = ['Docker', 'Vercel', 'GitHub Actions', 'CI/CD', 'Linux'];
+  const cliTools = ['Typer', 'Rich', 'BeautifulSoup4', 'Click', 'Argparse'];
 
   return (
     <div className="space-y-12">
@@ -12,29 +16,35 @@ export function SkillsMatrix() {
         <p className="text-muted font-medium">Proficient across the entire stack</p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
           { title: 'Hardware & Firmware', icon: Cpu, skills: hardwareSkills },
-          { title: 'Web and Software Development', icon: Globe, skills: webSkills }
+          { title: 'Web & Software', icon: Globe, skills: webSkills },
+          { title: 'Security & Vuln Testing', icon: Shield, skills: securitySkills },
+          { title: 'AI/ML & LLM Integration', icon: Brain, skills: aiMlSkills },
+          { title: 'CLI & Terminal Tools', icon: Terminal, skills: cliTools },
+          { title: 'DevOps & Deployment', icon: Docker, skills: devOpsSkills },
         ].map((category, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, x: idx === 0 ? -20 : 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="bg-card p-8 rounded-[2.5rem] border border-border space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: idx * 0.08 }}
+            className="bg-card p-6 rounded-[2rem] border border-border space-y-6"
           >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-foreground/5 flex items-center justify-center">
-                <category.icon className="w-6 h-6 text-foreground" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center">
+                <category.icon className="w-5 h-5 text-foreground" />
               </div>
-              <h3 className="text-xl font-bold text-foreground leading-none">{category.title}</h3>
+              <h3 className="text-lg font-bold text-foreground leading-none">{category.title}</h3>
             </div>
 
             <div className="flex flex-wrap gap-2">
               {category.skills.map((skill, i) => (
                 <span
                   key={i}
-                  className="px-4 py-2 bg-foreground/5 border border-border rounded-xl text-xs font-bold text-muted hover:text-foreground hover:border-foreground transition-all cursor-default"
+                  className="px-3 py-1.5 bg-foreground/5 border border-border rounded-lg text-xs font-medium text-muted hover:text-foreground hover:border-foreground transition-all cursor-default"
                 >
                   {skill}
                 </span>
