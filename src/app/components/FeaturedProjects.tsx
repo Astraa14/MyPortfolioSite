@@ -31,16 +31,24 @@ export function FeaturedProjects() {
     },
     {
       title: 'Basilisk',
-      category: 'Privacy Tool',
+      category: 'Security Tool',
       description:
-        'Advanced privacy protection tool for skipping web trackers and anonymizing browsing experience with customizable privacy settings and real-time protection.',
+        'Installable CLI vulnerability scanner for AI-made/AI-assisted web apps. HackAgent-style pipeline with LLM roles (Generator, Judge, Target, Datasets) for automated security testing of live applications.',
       image: '/basilisk.png',
       githubUrl: 'https://github.com/Astraa14/basilisk',
       details: {
-        techStack: ['Python'],
-        features: ['Web tracker blocking', 'Anonymized browsing', 'Customizable privacy settings', 'Real-time protection'],
+        techStack: ['Python 3.10+', 'Typer CLI', 'Rich', 'BeautifulSoup4', 'OpenAI API', 'Ollama (local LLM)'],
+        features: [
+          'HackAgent-style LLM role pipeline (Generator, Judge, Target, Datasets)',
+          'Automated vulnerability scanning for live web apps',
+          'AI-generated XSS/SQLi payloads with Judge validation',
+          'SaaS Dashboard for scan results & stats',
+          'Supports Cloud (OpenAI) or local (Ollama) LLMs',
+          'Recon module (crawl + passive) for target discovery',
+          'Interactive CLI with auth, scan, dashboard commands',
+        ],
+        status: 'v2.0.0 - Active Development',
         homepage: 'https://basilisk-livid.vercel.app',
-        status: 'Deployed',
       },
     },
   ];
