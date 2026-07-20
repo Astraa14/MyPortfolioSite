@@ -9,7 +9,12 @@ export function FeaturedProjects() {
       description:
         'A circuitry and firmware design simulated in Multisim and Velxio. Features automated network monitoring and hard reset execution. This showcases the engineering concepts and programming rather than a physical product.',
       image: '/esp32.png',
-      githubUrl: 'https://github.com/Astraa14/projects',
+      githubUrl: 'https://github.com/Astraa14/terralink',
+      details: {
+        techStack: ['Multisim', 'Velxio', 'C++', 'ESP32'],
+        features: ['Automated network monitoring', 'Hard reset execution', 'Firmware design'],
+        status: 'Simulation complete',
+      },
     },
     {
       title: 'TerraLink',
@@ -17,7 +22,12 @@ export function FeaturedProjects() {
       description:
         'Built a mobile app to wirelessly monitor and control a small farm via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
       image: '/terralink.png',
-      githubUrl: 'https://github.com/Astraa14/terralink-monitor',
+      githubUrl: 'https://github.com/Astraa14/terralink',
+      details: {
+        techStack: ['HTML', 'JavaScript', 'Bluetooth', 'Mobile Web'],
+        features: ['Live sensor data monitoring', 'Bluetooth serial communication', 'Runtime permission handling', 'Cross-platform support'],
+        status: 'Active development',
+      },
     },
     {
       title: 'Basilisk',
@@ -25,7 +35,13 @@ export function FeaturedProjects() {
       description:
         'Advanced privacy protection tool for skipping web trackers and anonymizing browsing experience with customizable privacy settings and real-time protection.',
       image: '/avatar.png',
-      githubUrl: 'https://github.com/Astraa14/basilisk-privacy',
+      githubUrl: 'https://github.com/Astraa14/basilisk',
+      details: {
+        techStack: ['Python', 'MIT License'],
+        features: ['Web tracker blocking', 'Anonymized browsing', 'Customizable privacy settings', 'Real-time protection'],
+        homepage: 'https://basilisk-livid.vercel.app',
+        status: 'Deployed',
+      },
     },
   ];
 
