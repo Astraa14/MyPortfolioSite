@@ -1,5 +1,4 @@
-import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { Github } from 'lucide-react';
 
 interface ProjectCardProps {
   title: string;
@@ -7,9 +6,10 @@ interface ProjectCardProps {
   description: string;
   index: number;
   image?: string;
+  githubUrl?: string;
 }
 
-export function ProjectCard({ title, category, description, index, image }: ProjectCardProps) {
+export function ProjectCard({ title, category, description, index, image, githubUrl }: ProjectCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -40,8 +40,19 @@ export function ProjectCard({ title, category, description, index, image }: Proj
           <h3 className="text-2xl font-bold text-foreground leading-tight">
             {title}
           </h3>
-          <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-all duration-300">
-            <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
+          <div className="flex gap-2">
+            <a 
+              href={githubUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-all duration-300 cursor-pointer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-all duration-300">
+              <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
+            </div>
           </div>
         </div>
         <p className="text-muted text-sm leading-relaxed">
