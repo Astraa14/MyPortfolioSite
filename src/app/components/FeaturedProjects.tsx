@@ -9,7 +9,7 @@ export function FeaturedProjects() {
       description:
         'A circuitry and firmware design simulated in Multisim and Velxio. Features automated network monitoring and hard reset execution. This showcases the engineering concepts and programming rather than a physical product.',
       image: '/esp32.png',
-      githubUrl: 'https://github.com/CeeJay-enterprises/projects',
+      githubUrl: 'https://github.com/Astraa14/projects',
     },
     {
       title: 'TerraLink',
@@ -17,7 +17,7 @@ export function FeaturedProjects() {
       description:
         'Built a mobile app to wirelessly monitor and control a small farm via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
       image: '/terralink.png',
-      githubUrl: 'https://github.com/CeeJay-enterprises/terralink-monitor',
+      githubUrl: 'https://github.com/Astraa14/terralink-monitor',
     },
     {
       title: 'Basilisk',
@@ -25,7 +25,7 @@ export function FeaturedProjects() {
       description:
         'Advanced privacy protection tool for skipping web trackers and anonymizing browsing experience with customizable privacy settings and real-time protection.',
       image: '/avatar.png',
-      githubUrl: 'https://github.com/CeeJay-enterprises/basilisk-privacy',
+      githubUrl: 'https://github.com/Astraa14/basilisk-privacy',
     },
   ];
 
