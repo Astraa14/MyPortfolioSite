@@ -34,10 +34,10 @@ export function FeaturedProjects() {
       category: 'Privacy Tool',
       description:
         'Advanced privacy protection tool for skipping web trackers and anonymizing browsing experience with customizable privacy settings and real-time protection.',
-      image: '/avatar.png',
+      image: '/basilisk.png',
       githubUrl: 'https://github.com/Astraa14/basilisk',
       details: {
-        techStack: ['Python', 'MIT License'],
+        techStack: ['Python'],
         features: ['Web tracker blocking', 'Anonymized browsing', 'Customizable privacy settings', 'Real-time protection'],
         homepage: 'https://basilisk-livid.vercel.app',
         status: 'Deployed',
