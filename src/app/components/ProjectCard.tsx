@@ -1,4 +1,5 @@
-import { Github } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Github, ArrowUpRight } from 'lucide-react';
 
 interface ProjectCardProps {
   title: string;
