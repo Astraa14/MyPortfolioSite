@@ -27,6 +27,7 @@ export function FeaturedProjects() {
         techStack: ['HTML', 'JavaScript', 'Bluetooth', 'Mobile Web'],
         features: ['Live sensor data monitoring', 'Bluetooth serial communication', 'Runtime permission handling', 'Cross-platform support'],
         status: 'Active development',
+        homepage: 'https://terralink-monitor.vercel.app',
       },
     },
     {
