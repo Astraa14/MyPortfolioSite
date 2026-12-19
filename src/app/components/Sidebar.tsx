@@ -2,9 +2,11 @@ import { motion } from 'motion/react';
 import { Sun, Moon } from 'lucide-react';
 import { menuItems, scrollToSection } from '../nav';
 import { useThemeContext } from '../ThemeProvider';
+import { useActiveSection } from '../hooks/useActiveSection';
 
 export function Sidebar() {
   const { theme, toggleTheme } = useThemeContext();
+  const activeSection = useActiveSection(menuItems.map((item) => item.id));
 
   return (
     <motion.aside
@@ -22,21 +24,29 @@ export function Sidebar() {
         </div>
         <div>
           <h2 className="font-bold text-foreground text-sm leading-none">Cee Jay Niño</h2>
-          <p className="text-muted text-xs mt-1">Computer Engineer</p>
+          <p className="text-muted text-xs mt-1">Full-Stack · AppSec · CpE</p>
         </div>
       </div>
 
-      <nav className="flex-1 space-y-2">
-        {menuItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => scrollToSection(item.id)}
-            className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 mt-1 transition-all group"
-          >
-            <span className="font-medium text-sm">{item.label}</span>
-          </button>
-        ))}
+      <nav className="flex-1 space-y-2" aria-label="Primary">
+        {menuItems.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToSection(item.id)}
+              aria-current={isActive ? 'location' : undefined}
+              className={`flex items-center gap-4 w-full px-4 py-3 rounded-none border-l-2 mt-1 transition-all group ${
+                isActive
+                  ? 'text-foreground bg-foreground/5 border-foreground font-bold'
+                  : 'text-muted border-transparent hover:text-foreground hover:bg-foreground/5 font-medium'
+              }`}
+            >
+              <span className="text-sm">{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
       <div className="mt-auto pt-8 flex flex-col gap-4">

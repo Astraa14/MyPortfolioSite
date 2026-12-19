@@ -66,7 +66,9 @@ export function Contact() {
     <div className="space-y-12">
       <div className="space-y-4">
         <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">Get in Touch</h2>
-        <p className="text-muted font-medium">Whether it's firmware or frontend, let's talk</p>
+        <p className="text-muted font-medium">
+          Whether it&apos;s security tooling, AI/MCP automation, full-stack web, or firmware — let&apos;s talk
+        </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12">

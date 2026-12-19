@@ -1,52 +1,63 @@
 import { motion } from 'motion/react';
 
-export function Experience() {
-  const experiences = [
-    {
-      title: 'Full-stack Developer & Software Engineer Remote',
-      category: 'Software & Programming',
-      bullets: [
-        'Developed and scaled full-stack software applications and data processing scripts for diverse clients, taking ownership of features from local development to production.',
-        'Designed and automated analytical data programs to process simulation metrics, accurately calculating complex electronics variables including frequency response, voltage gain, and error percentages.',
-      ]
-    },
-    {
-      title: 'Embedded Systems & Electronics',
-      category: 'Hardware & Embedded Systems',
-      bullets: [
-        'Prototyped, analyzed, and troubleshooted custom hardware circuits and embedded systems, managing projects from structural design to physical component debugging.',
-        'Engineered robust firmware using C/C++ for microcontrollers including Arduino Uno R3 and ESP32 platforms to drive hardware systems, sensory arrays, and motor controllers.'
-      ]
-    }
-  ];
+const EXPERIENCES = [
+  {
+    category: 'Security & Full-Stack Engineering',
+    title: 'Independent Builder & AppSec Tooling',
+    bullets: [
+      'Architected Bulwark, a 3-layer read-only security posture and Safe-to-Ship platform (React 19, Express 5, Supabase RLS) with DNS-pinned SSRF protection, AES-256-GCM encryption with key rotation, OSV advisory scanning, BYOK AI Copilot, and 185+ automated tests.',
+      'Engineered Basilisk v2, an offline-first Python CLI vulnerability scanner featuring an ephemeral passcode-authenticated local web UI, static heuristic fallback, and optional adversarial Generator/Judge LLM pipeline.',
+    ],
+  },
+  {
+    category: 'AI Tooling, MCP & Automation',
+    title: 'Software & Automation Engineer',
+    bullets: [
+      'Built custom Model Context Protocol (MCP) servers and Playwright browser bridges (CircuitVerse MCP, NetAcad Progress Automator) supporting cross-origin LTI iframes, nested Shadow DOMs, Quine-McCluskey Boolean synthesis, and automated verification.',
+      'Developed ZEE AI, a local offline-speech voice assistant and Windows system-tray daemon (Ollama tool-calling, Vosk STT, edge-tts, PySide6) with SSE streaming and an explicit approval gate for destructive PC controls.',
+    ],
+  },
+  {
+    category: 'Embedded Systems, IoT & Mobile',
+    title: 'Hardware & Embedded Systems Builder',
+    bullets: [
+      'Built TerraLink, a cross-platform Flutter & Supabase smart agricultural monitoring app streaming live soil chemistry (moisture, NPK, pH, EC) over Bluetooth SPP with 0–100 health scoring and automated irrigation rules.',
+      'Prototyped and simulated custom circuits and C/C++ firmware for Arduino and ESP32 platforms in KiCad, Multisim, and Velxio, along with analytical scripts for electronics metrics (frequency response, voltage gain, error analysis).',
+    ],
+  },
+];
 
+export function Experience() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">Work Experience</h2>
-        <p className="text-muted font-medium">Professional journey and achievements</p>
+        <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">
+          Work Experience
+        </h2>
+        <p className="text-muted font-medium">
+          Engineering domains, shipped architectures, and technical impact
+        </p>
       </div>
 
-      <div className="space-y-8">
-        {experiences.map((exp, idx) => (
+      <div className="space-y-6">
+        {EXPERIENCES.map((exp, idx) => (
           <motion.div
-            key={idx}
+            key={exp.category}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-card p-8 rounded-none border border-border"
+            transition={{ delay: idx * 0.06 }}
+            className="bg-card p-8 rounded-none border border-border hover:border-foreground/50 transition-colors"
           >
             <div className="flex flex-col md:flex-row gap-6 md:gap-8">
               <div className="md:w-1/3 space-y-2">
-                <div className="flex items-center gap-3">
-                  <h3 className="font-bold text-lg text-foreground">{exp.category}</h3>
-                </div>
-                <p className="text-sm font-bold text-muted md:ml-0">{exp.title}</p>
+                <h3 className="font-bold text-lg text-foreground leading-snug">{exp.category}</h3>
+                <p className="text-sm font-bold text-muted">{exp.title}</p>
               </div>
-              <div className="md:w-2/3 space-y-4">
-                <ul className="list-disc list-outside ml-4 space-y-2 text-muted leading-relaxed">
-                  {exp.bullets.map((bullet, i) => (
-                    <li key={i}>{bullet}</li>
+              <div className="md:w-2/3">
+                <ul className="list-disc list-outside ml-4 space-y-2.5 text-muted text-sm sm:text-base leading-relaxed">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               </div>

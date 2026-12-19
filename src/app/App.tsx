@@ -14,19 +14,19 @@ export default function App() {
       <Sidebar />
       <main className="flex-1 lg:ml-72 pt-16 lg:pt-0 transition-all">
         <div className="max-w-6xl mx-auto p-4 md:p-8 lg:p-12 space-y-24 md:space-y-40">
-          <section id="home">
+          <section id="home" className="scroll-mt-24 lg:scroll-mt-12">
             <Hero />
           </section>
-          <section id="skills">
-            <SkillsMatrix />
-          </section>
-          <section id="experience">
-            <Experience />
-          </section>
-          <section id="projects">
+          <section id="projects" className="scroll-mt-24 lg:scroll-mt-12">
             <FeaturedProjects />
           </section>
-          <section id="contact">
+          <section id="skills" className="scroll-mt-24 lg:scroll-mt-12">
+            <SkillsMatrix />
+          </section>
+          <section id="experience" className="scroll-mt-24 lg:scroll-mt-12">
+            <Experience />
+          </section>
+          <section id="contact" className="scroll-mt-24 lg:scroll-mt-12">
             <Contact />
           </section>
           <Footer />

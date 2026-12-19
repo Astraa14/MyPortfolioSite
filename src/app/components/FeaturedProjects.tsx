@@ -1,69 +1,72 @@
+import { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
-import { motion } from 'motion/react';
+import {
+  PROJECT_CATEGORIES,
+  projects,
+  type ProjectFilterCategory,
+} from '../data/projects';
 
 export function FeaturedProjects() {
-  const projects = [
-    {
-      title: 'ESP32 Hardware Watchdog',
-      category: 'Simulated Circuit Design',
-      description:
-        'A circuitry and firmware design simulated in Multisim and Velxio. Features automated network monitoring and hard reset execution. This showcases the engineering concepts and programming rather than a physical product.',
-      image: '/esp32.png',
-      githubUrl: 'https://github.com/Astraa14/terralink',
-      details: {
-        techStack: ['Multisim', 'Velxio', 'C++', 'ESP32'],
-        features: ['Automated network monitoring', 'Hard reset execution', 'Firmware design'],
-        status: 'Simulation complete',
-      },
-    },
-    {
-      title: 'TerraLink',
-      category: 'Builder - Inventor',
-      description:
-        'Built a mobile app to wirelessly monitor and control a small farm via Bluetooth, handling live sensor data from a connected microcontroller. Implemented runtime permission handling and cross-platform Bluetooth serial communication.',
-      image: '/terralink.png',
-      githubUrl: 'https://github.com/Astraa14/terralink',
-      details: {
-        techStack: ['HTML', 'JavaScript', 'Bluetooth', 'Mobile Web'],
-        features: ['Live sensor data monitoring', 'Bluetooth serial communication', 'Runtime permission handling', 'Cross-platform support'],
-        status: 'Active development',
-        homepage: 'https://terralink-monitor.vercel.app',
-      },
-    },
-    {
-      title: 'Basilisk',
-      category: 'Security Tool',
-      description:
-        'Installable CLI vulnerability scanner for AI-made/AI-assisted web apps. HackAgent-style pipeline with LLM roles (Generator, Judge, Target, Datasets) for automated security testing of live applications.',
-      image: '/basilisk.png',
-      githubUrl: 'https://github.com/Astraa14/basilisk',
-      details: {
-        techStack: ['Python 3.10+', 'Typer CLI', 'Rich', 'BeautifulSoup4', 'OpenAI API', 'Ollama (local LLM)'],
-        features: [
-          'HackAgent-style LLM role pipeline (Generator, Judge, Target, Datasets)',
-          'Automated vulnerability scanning for live web apps',
-          'AI-generated XSS/SQLi payloads with Judge validation',
-          'SaaS Dashboard for scan results & stats',
-          'Supports Cloud (OpenAI) or local (Ollama) LLMs',
-          'Recon module (crawl + passive) for target discovery',
-          'Interactive CLI with auth, scan, dashboard commands',
-        ],
-        status: 'v2.0.0 - Active Development',
-        homepage: 'https://basilisk-livid.vercel.app',
-      },
-    },
-  ];
+  const [activeCategory, setActiveCategory] = useState<ProjectFilterCategory>('All');
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.filterCategory === activeCategory);
+
+  const countFor = (category: ProjectFilterCategory) =>
+    category === 'All'
+      ? projects.length
+      : projects.filter((project) => project.filterCategory === category).length;
 
   return (
-    <div className="space-y-12">
-      <div className="space-y-4">
-        <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">Recent works</h2>
-        <p className="text-muted font-medium">Great things are currently under construction</p>
+    <div className="space-y-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="space-y-3">
+          <h2 className="text-4xl font-black text-foreground tracking-tighter uppercase">
+            Selected Works
+          </h2>
+          <p className="text-muted font-medium max-w-xl">
+            Shipped security platforms, AI/MCP tooling, mobile IoT, and simulated hardware systems
+          </p>
+        </div>
+
+        <div
+          className="flex flex-wrap lg:flex-nowrap shrink-0 gap-2"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {PROJECT_CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`px-3 py-2 whitespace-nowrap rounded-none border text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 ${
+                  isActive
+                    ? 'bg-foreground text-background border-foreground'
+                    : 'bg-card text-muted border-border hover:text-foreground hover:border-foreground'
+                }`}
+              >
+                <span>{category}</span>
+                <span
+                  className={`text-[10px] font-mono ${
+                    isActive ? 'text-background/75' : 'text-muted'
+                  }`}
+                >
+                  {countFor(category)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project, index) => (
-          <ProjectCard key={index} index={index} {...project} />
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredProjects.map((project, index) => (
+          <ProjectCard key={project.id} index={index} {...project} />
         ))}
       </div>
     </div>

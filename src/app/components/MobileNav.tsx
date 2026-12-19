@@ -3,10 +3,12 @@ import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useState } from 'react';
 import { menuItems, scrollToSection } from '../nav';
 import { useThemeContext } from '../ThemeProvider';
+import { useActiveSection } from '../hooks/useActiveSection';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useThemeContext();
+  const activeSection = useActiveSection(menuItems.map((item) => item.id));
 
   const navigate = (id: string) => {
     scrollToSection(id);
@@ -62,16 +64,24 @@ export function MobileNav() {
               className="absolute left-0 right-0 top-full border-b border-border bg-card shadow-lg"
             >
               <div className="p-4 space-y-1">
-                {menuItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => navigate(item.id)}
-                    className="flex items-center gap-4 w-full px-4 py-3 rounded-none text-muted hover:text-foreground hover:bg-foreground/5 transition-all"
-                  >
-                    <span className="font-medium text-sm">{item.label}</span>
-                  </button>
-                ))}
+                {menuItems.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navigate(item.id)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`flex items-center gap-4 w-full px-4 py-3 rounded-none border-l-2 transition-all ${
+                        isActive
+                          ? 'text-foreground bg-foreground/5 border-foreground font-bold'
+                          : 'text-muted border-transparent hover:text-foreground hover:bg-foreground/5 font-medium'
+                      }`}
+                    >
+                      <span className="text-sm">{item.label}</span>
+                    </button>
+                  );
+                })}
 
                 <button
                   type="button"
