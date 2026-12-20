@@ -1,4 +1,4 @@
-import { Home, FolderKey, Briefcase, User, Mail, type LucideIcon } from 'lucide-react';
+import { Home, FolderKey, Briefcase, Award, User, Mail, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   icon: LucideIcon;
@@ -11,6 +11,7 @@ export const menuItems: NavItem[] = [
   { icon: FolderKey, label: 'Projects', id: 'projects' },
   { icon: Briefcase, label: 'Skills', id: 'skills' },
   { icon: User, label: 'Experience', id: 'experience' },
+  { icon: Award, label: 'Credentials', id: 'credentials' },
   { icon: Mail, label: 'Contact', id: 'contact' },
 ];
 

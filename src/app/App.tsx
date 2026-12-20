@@ -4,6 +4,7 @@ import { MobileNav } from './components/MobileNav';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { Experience } from './components/Experience';
 import { FeaturedProjects } from './components/FeaturedProjects';
+import { Credentials } from './components/Credentials';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
@@ -25,6 +26,9 @@ export default function App() {
           </section>
           <section id="experience" className="scroll-mt-24 lg:scroll-mt-12">
             <Experience />
+          </section>
+          <section id="credentials" className="scroll-mt-24 lg:scroll-mt-12">
+            <Credentials />
           </section>
           <section id="contact" className="scroll-mt-24 lg:scroll-mt-12">
             <Contact />
