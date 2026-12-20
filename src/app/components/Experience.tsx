@@ -22,6 +22,7 @@ const EXPERIENCES = [
     title: 'Hardware & Embedded Systems Builder',
     bullets: [
       'Built TerraLink, a cross-platform Flutter & Supabase smart agricultural monitoring app streaming live soil chemistry (moisture, NPK, pH, EC) over Bluetooth SPP with 0–100 health scoring and automated irrigation rules.',
+      'Developed TBS Gym App, a cross-platform React 19, TypeScript, and Capacitor 8 mobile/PWA member application for The Body Studio Fitness Gym with workout tracking, community feed, and QR check-in workflows.',
       'Prototyped and simulated custom circuits and C/C++ firmware for Arduino and ESP32 platforms in KiCad, Multisim, and Velxio, along with analytical scripts for electronics metrics (frequency response, voltage gain, error analysis).',
     ],
   },

@@ -50,6 +50,7 @@ const SKILL_CATEGORIES = [
     icon: Terminal,
     skills: [
       'Flutter / Dart',
+      'Capacitor',
       'Playwright',
       'Python',
       'Typer',

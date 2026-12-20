@@ -1,4 +1,4 @@
-export type ProjectFilterCategory = 'All' | 'Security' | 'AI & Automation' | 'Hardware & IoT';
+export type ProjectFilterCategory = 'All' | 'Security' | 'AI & Automation' | 'Mobile & Hardware';
 
 export interface ProjectItem {
   id: string;
@@ -22,7 +22,7 @@ export const PROJECT_CATEGORIES: ProjectFilterCategory[] = [
   'All',
   'Security',
   'AI & Automation',
-  'Hardware & IoT',
+  'Mobile & Hardware',
 ];
 
 export const projects: ProjectItem[] = [
@@ -95,7 +95,7 @@ export const projects: ProjectItem[] = [
     id: 'terralink',
     title: 'TerraLink',
     category: 'Flutter · IoT',
-    filterCategory: 'Hardware & IoT',
+    filterCategory: 'Mobile & Hardware',
     image: '/terralink.png',
     githubUrl: 'https://github.com/Astraa14/terralink',
     description:
@@ -121,6 +121,36 @@ export const projects: ProjectItem[] = [
       ],
       status: 'Live · Cross-Platform',
       homepage: 'https://terralink-monitor.vercel.app',
+    },
+  },
+  {
+    id: 'tbs-gym-app',
+    title: 'TBS Gym App',
+    category: 'React · Capacitor',
+    filterCategory: 'Mobile & Hardware',
+    image: '/tbs-gym.svg',
+    description:
+      'Cross-platform web, Android, and iOS member app for The Body Studio Fitness Gym featuring workout tracking, community feed, member QR check-in, and role-based login.',
+    longDescription:
+      'Mobile-first fitness gym application built for The Body Studio using React 19, TypeScript, Tailwind CSS v4, and Capacitor 8 for native Android and iOS packaging. Features an obsidian-dark interface with safe-area mobile navigation, workout and activity focus tracking, member profile and QR pass workflows, community engagement, and admin/member login gates.',
+    details: {
+      techStack: [
+        'React 19',
+        'TypeScript',
+        'Capacitor 8',
+        'Tailwind CSS v4',
+        'Vite 8',
+        'Android / iOS',
+        'PWA',
+      ],
+      features: [
+        'Cross-platform PWA + native Android and iOS packaging via Capacitor 8 (SplashScreen, StatusBar, safe-area layout)',
+        'Dedicated member views for Home dashboard, Workout tracking, Community feed, Profile, and QR Scanner',
+        'Role-aware login gate supporting admin authentication and member QR pass workflows',
+        'Mobile-first obsidian UI optimized for one-handed gym use and touch responsiveness',
+      ],
+      status: 'Live · Active Dev',
+      homepage: 'https://tbs-gym-app.vercel.app',
     },
   },
   {
@@ -216,7 +246,7 @@ export const projects: ProjectItem[] = [
     id: 'esp32-watchdog',
     title: 'ESP32 Hardware Watchdog',
     category: 'Simulated Circuit Design',
-    filterCategory: 'Hardware & IoT',
+    filterCategory: 'Mobile & Hardware',
     image: '/esp32.png',
     description:
       'Circuitry and C++ firmware design simulated in Multisim and Velxio featuring automated network ping monitoring and relay-driven hard power-cycling (conceptual design, not a physical product).',

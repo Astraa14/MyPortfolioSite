@@ -6,7 +6,7 @@ import { apiUrl } from '@/lib/api';
 
 const QUICK_STATS = [
   { value: '3+ YRS', label: 'Building Systems' },
-  { value: '7+', label: 'Shipped Projects' },
+  { value: '8+', label: 'Shipped Projects' },
   { value: 'APPSEC', label: 'Posture & Scanners' },
   { value: 'AI · IOT', label: 'MCP, Agents & MCU' },
 ];
