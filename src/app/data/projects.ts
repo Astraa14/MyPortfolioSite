@@ -151,7 +151,7 @@ export const projects: ProjectItem[] = [
         'Role-aware login gate supporting admin authentication and member QR pass workflows',
         'Mobile-first obsidian UI optimized for one-handed gym use and touch responsiveness',
       ],
-      status: 'Under Construction · Private Build',
+      status: 'In Development · Private',
     },
   },
   {

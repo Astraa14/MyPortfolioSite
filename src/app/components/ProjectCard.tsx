@@ -88,7 +88,7 @@ export function ProjectCard({
           {underConstruction ? (
             <div className="absolute top-4 right-4">
               <span className="inline-flex items-center px-2.5 py-1 rounded-none bg-card/95 backdrop-blur-md border border-amber-500/60 text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest leading-none">
-                Under Construction
+                In Development
               </span>
             </div>
           ) : (
@@ -314,7 +314,7 @@ export function ProjectCard({
                   underConstruction && (
                     <div className="pt-4 border-t border-border">
                       <span className="inline-block px-3 py-2 border border-amber-500/40 bg-amber-500/10 rounded-none text-xs font-mono text-amber-700 dark:text-amber-400">
-                        Under construction · Not yet open for public use
+                        In active development · Not yet open for public access
                       </span>
                     </div>
                   )
