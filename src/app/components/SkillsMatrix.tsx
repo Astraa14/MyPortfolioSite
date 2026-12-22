@@ -1,10 +1,8 @@
 import { motion } from 'motion/react';
-import { Cpu, Globe, Terminal, Shield, Brain, Box } from 'lucide-react';
 
 const SKILL_CATEGORIES = [
   {
     title: 'Web & Full-Stack',
-    icon: Globe,
     skills: [
       'React 19',
       'TypeScript',
@@ -20,7 +18,6 @@ const SKILL_CATEGORIES = [
   },
   {
     title: 'Security & AppSec',
-    icon: Shield,
     skills: [
       'Posture Monitoring',
       'SSRF Defense',
@@ -34,7 +31,6 @@ const SKILL_CATEGORIES = [
   },
   {
     title: 'AI, Agents & MCP',
-    icon: Brain,
     skills: [
       'MCP Servers',
       'Ollama (Local LLM)',
@@ -47,7 +43,6 @@ const SKILL_CATEGORIES = [
   },
   {
     title: 'Mobile, Automation & CLI',
-    icon: Terminal,
     skills: [
       'Flutter / Dart',
       'Capacitor',
@@ -62,7 +57,6 @@ const SKILL_CATEGORIES = [
   },
   {
     title: 'Hardware & Embedded',
-    icon: Cpu,
     skills: [
       'C / C++',
       'ESP32',
@@ -78,7 +72,6 @@ const SKILL_CATEGORIES = [
   },
   {
     title: 'DevOps & Engineering',
-    icon: Box,
     skills: [
       'Docker',
       'Vercel',
@@ -104,30 +97,44 @@ export function SkillsMatrix() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="border-y border-border divide-y divide-border">
         {SKILL_CATEGORIES.map((category, idx) => (
           <motion.div
             key={category.title}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: idx * 0.06 }}
-            className="bg-card p-6 rounded-none border border-border hover:border-foreground/50 transition-colors space-y-6"
+            transition={{ delay: idx * 0.04 }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 group"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-none bg-foreground/5 border border-border flex items-center justify-center">
-                <category.icon className="w-5 h-5 text-foreground" />
+            <div className="md:col-span-4 flex items-baseline gap-4">
+              <span className="font-mono text-xs text-muted group-hover:text-foreground transition-colors shrink-0 tabular-nums">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight uppercase leading-snug">
+                  {category.title}
+                </h3>
+                <p className="font-mono text-[11px] text-muted mt-1">
+                  {category.skills.length} tools
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-foreground leading-none">{category.title}</h3>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-3 py-1.5 border border-border rounded-none text-xs font-medium text-muted hover:text-foreground hover:border-foreground transition-all cursor-default"
-                >
-                  {skill}
+            <div className="md:col-span-8 flex flex-wrap items-center gap-y-2 text-sm sm:text-[15px] leading-relaxed">
+              {category.skills.map((skill, skillIdx) => (
+                <span key={skill} className="inline-flex items-center">
+                  <span className="text-foreground/85 group-hover:text-foreground font-medium transition-colors">
+                    {skill}
+                  </span>
+                  {skillIdx < category.skills.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="mx-2.5 text-muted/50 select-none"
+                    >
+                      {'\u00B7'}
+                    </span>
+                  )}
                 </span>
               ))}
             </div>

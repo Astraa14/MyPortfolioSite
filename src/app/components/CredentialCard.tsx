@@ -69,12 +69,20 @@ export function CredentialCard({
           </span>
 
           {verifyUrl ? (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-foreground text-background text-[10px] font-bold uppercase tracking-widest leading-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              Verified
-            </span>
+            <a
+              href={verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Verify ${title}`}
+              title="Verify Credential"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+              className="text-[10px] font-mono font-semibold text-foreground uppercase tracking-widest leading-none underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors"
+            >
+              Verify
+            </a>
           ) : (
-            <span className="text-[10px] font-mono text-muted uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-muted uppercase tracking-wider leading-none">
               {filterCategory}
             </span>
           )}
@@ -100,21 +108,7 @@ export function CredentialCard({
                 </h3>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                {verifyUrl && (
-                  <a
-                    href={verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Verify ${title}`}
-                    title="Verify Credential"
-                    onClick={(e) => e.stopPropagation()}
-                    className="w-9 h-9 rounded-none border border-border flex items-center justify-center text-muted hover:text-background hover:bg-foreground hover:border-foreground transition-colors duration-200"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                )}
-
+              <div className="flex items-center shrink-0">
                 <button
                   type="button"
                   aria-label={`Preview ${title} certificate`}
