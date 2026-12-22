@@ -9,6 +9,7 @@ export interface ProjectItem {
   longDescription: string;
   image: string;
   featured?: boolean;
+  underConstruction?: boolean;
   githubUrl?: string;
   details: {
     techStack: string[];
@@ -128,6 +129,7 @@ export const projects: ProjectItem[] = [
     title: 'TBS Gym App',
     category: 'React · Capacitor',
     filterCategory: 'Mobile & Hardware',
+    underConstruction: true,
     image: '/tbs-gym.svg',
     description:
       'Cross-platform web, Android, and iOS member app for The Body Studio Fitness Gym featuring workout tracking, community feed, member QR check-in, and role-based login.',
@@ -149,8 +151,7 @@ export const projects: ProjectItem[] = [
         'Role-aware login gate supporting admin authentication and member QR pass workflows',
         'Mobile-first obsidian UI optimized for one-handed gym use and touch responsiveness',
       ],
-      status: 'Live · Active Dev',
-      homepage: 'https://tbs-gym-app.vercel.app',
+      status: 'Under Construction · Private Build',
     },
   },
   {

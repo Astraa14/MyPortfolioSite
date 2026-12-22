@@ -15,6 +15,7 @@ export function ProjectCard({
   index,
   image,
   featured,
+  underConstruction,
   githubUrl,
   details,
 }: ProjectCardProps) {
@@ -84,13 +85,21 @@ export function ProjectCard({
             </span>
           </div>
 
-          {badgeLabel && (
+          {underConstruction ? (
             <div className="absolute top-4 right-4">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-foreground text-background text-[10px] font-bold uppercase tracking-widest leading-none">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                {badgeLabel}
+              <span className="inline-flex items-center px-2.5 py-1 rounded-none bg-card/95 backdrop-blur-md border border-amber-500/60 text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest leading-none">
+                Under Construction
               </span>
             </div>
+          ) : (
+            badgeLabel && (
+              <div className="absolute top-4 right-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-foreground text-background text-[10px] font-bold uppercase tracking-widest leading-none">
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                  {badgeLabel}
+                </span>
+              </div>
+            )
           )}
         </div>
 
@@ -212,7 +221,13 @@ export function ProjectCard({
                       <span className="px-2.5 py-1 rounded-none bg-foreground/5 border border-border text-[10px] font-bold text-foreground uppercase tracking-widest leading-none">
                         {category}
                       </span>
-                      <span className="px-2.5 py-1 rounded-none border border-green-500/40 bg-green-500/10 text-[10px] font-bold text-green-600 dark:text-green-400 uppercase tracking-widest leading-none">
+                      <span
+                        className={`px-2.5 py-1 rounded-none border text-[10px] font-bold uppercase tracking-widest leading-none ${
+                          underConstruction
+                            ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                            : 'border-green-500/40 bg-green-500/10 text-green-600 dark:text-green-400'
+                        }`}
+                      >
                         {details.status}
                       </span>
                     </div>
@@ -270,7 +285,7 @@ export function ProjectCard({
                   </ul>
                 </div>
 
-                {(githubUrl || details.homepage) && (
+                {githubUrl || details.homepage ? (
                   <div className="flex flex-wrap gap-3 pt-4 border-t border-border">
                     {details.homepage && (
                       <a
@@ -295,6 +310,14 @@ export function ProjectCard({
                       </a>
                     )}
                   </div>
+                ) : (
+                  underConstruction && (
+                    <div className="pt-4 border-t border-border">
+                      <span className="inline-block px-3 py-2 border border-amber-500/40 bg-amber-500/10 rounded-none text-xs font-mono text-amber-700 dark:text-amber-400">
+                        Under construction · Not yet open for public use
+                      </span>
+                    </div>
+                  )
                 )}
               </div>
             </motion.div>

@@ -107,18 +107,13 @@ export function SkillsMatrix() {
             transition={{ delay: idx * 0.04 }}
             className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 group"
           >
-            <div className="md:col-span-4 flex items-baseline gap-4">
-              <span className="font-mono text-xs text-muted group-hover:text-foreground transition-colors shrink-0 tabular-nums">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight uppercase leading-snug">
-                  {category.title}
-                </h3>
-                <p className="font-mono text-[11px] text-muted mt-1">
-                  {category.skills.length} tools
-                </p>
-              </div>
+            <div className="md:col-span-4">
+              <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight uppercase leading-snug">
+                {category.title}
+              </h3>
+              <p className="font-mono text-[11px] text-muted mt-1">
+                {category.skills.length} tools
+              </p>
             </div>
 
             <div className="md:col-span-8 flex flex-wrap items-center gap-y-2 text-sm sm:text-[15px] leading-relaxed">

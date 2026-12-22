@@ -57,7 +57,7 @@ export function Hero() {
 
           <p className="text-lg text-muted max-w-2xl leading-relaxed">
             Computer Engineering student and technical builder with 3+ years of experience shipping
-            end-to-end systems—from full-stack web apps and read-only application security platforms
+            end-to-end systems, from full-stack web apps and read-only application security platforms
             to offline AI agents, custom MCP servers, and embedded firmware. Focused on bridging
             hardware, security, and clean software across React, TypeScript, Express, Python,
             Flutter, Supabase, and microcontrollers.
